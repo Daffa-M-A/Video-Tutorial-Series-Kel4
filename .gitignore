@@ -136,3 +136,6 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+/Video Tutorial Series Kel4/Library
+/Video Tutorial Series Kel4/Temp
+/Video Tutorial Series Kel4/UserSettings
