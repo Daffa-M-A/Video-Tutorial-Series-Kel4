@@ -1,0 +1,31 @@
+# Sandbox test script for Phase 2 (Ren'Py-style .vn Engine verification)
+
+label sandbox_start:
+    scene ballroom_real with fade
+    "Uji Narator: Ballroom Cermin berkilau di bawah cahaya lilin."
+    show voss neutral at center with dissolve
+    voss "Selamat datang di Silver Palace. Aku sepanjang malam di ruang kerjaku." # contradiction
+
+    menu:
+        "[Logika] Tanyakan sudut cermin" if has_clue("Clue_MirrorAngle"):
+            add_composure -25
+            show voss shocked with shake
+            voss "Bagaimana kau tahu soal balkon timur?!"
+            jump sandbox_end
+
+        "[Empati] Pahami beban menjaga Palace" (empathy=true):
+            add_composure -10
+            show voss suspicious
+            voss "Kau cukup peka untuk ukuran keluarga Vale."
+            jump sandbox_end
+
+        "[Desak] Tuduh tanpa bukti":
+            add_composure 10
+            show voss smirk
+            voss "Tuduhan kosong tidak akan membawamu ke mana-mana."
+            jump sandbox_end
+
+label sandbox_end:
+    hide voss with dissolve
+    scene black with fade
+    "Pengujian Fase 2 selesai."

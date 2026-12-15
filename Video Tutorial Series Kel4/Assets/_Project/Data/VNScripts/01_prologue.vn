@@ -1,0 +1,54 @@
+# ==============================================================================
+# BABAK 1: PROLOG — SILVER GALA (01_prologue.vn)
+# ==============================================================================
+
+label prologue_start:
+    scene ballroom_real with fade
+    play bgm BGM_Prologue_PianoBox
+
+    "Kabut tebal menyelimuti pulau tua tempat Silver Palace berdiri."
+    "Di dalam Ballroom Cermin, cahaya ratusan lilin memantul tanpa ujung di antara bingkai perak antik."
+    "Lonceng perak berdentang menandai Silver Gala tahunan — malam ketika dua pewaris terakhir keluarga Vale akhirnya kembali."
+
+    if route == Johan:
+        show nora neutral at center with dissolve
+        nora "Johan... kau tidak seharusnya minum secepat itu. Semua mata di ruangan ini sedang mengawasi kita."
+        johan "Santai sedikit, Nora. Kita baru saja kembali ke sarang singa. Setidaknya biarkan aku menikmati anggurnya."
+        nora "Tempat ini bukan lagi rumah kita, Johan. Ada yang tidak beres dengan pembukuan Palace dan utang keluarga Vale."
+        nora "Ada sesuatu yang harus kukatakan padamu setelah toast..."
+        johan "Wajahmu pucat sekali. Katakan saja sekarang—"
+    else:
+        show johan neutral at center with dissolve
+        johan "Nora, berhenti menatap buku catatanmu. Sekali saja malam ini, berpura-puralah kita ini tamu biasa."
+        nora "Tidak ada yang biasa di Silver Palace, Johan. Terutama ketika Madame Voss mengundang kita tepat saat surat warisan dibuka."
+        johan "Aku tahu kau selalu mencurigai semua orang. Tapi kali ini... aku menemukan sesuatu yang tidak kau ketahui."
+        johan "Ada sesuatu yang harus kukatakan padamu setelah toast..."
+        nora "Johan, tunggu. Apa maksudmu—?"
+
+    "Lampu kristal di langit-langit tiba-tiba berkedip hebat."
+    play sfx SFX_Gunshot
+    shake camera
+    play sfx SFX_GlassShatter
+
+    "Suara tembakan membelah keheningan Ballroom! Cermin perak raksasa di belakang retak dan hancur berkeping-keping."
+    "Teriakan para tamu menggema saat lampu padam seketika, menyisakan hanya nyala lilin yang gemetar."
+
+    if route == Johan:
+        show nora dying at center with flash
+        johan "NORA!! Tidak—bertahanlah! Panggil dokter!!"
+        nora "Jo... han... dengar..."
+        nora "Jangan percaya… bayanganmu."
+        hide nora with fade
+    else:
+        show johan dying at center with flash
+        nora "JOHAN!! Jangan tutup matamu—lihat aku!!"
+        johan "No... ra... kau... harus tahu..."
+        johan "Bukan aku… targetnya."
+        hide johan with fade
+
+    scene black with fade
+    "Badai di luar pulau mengamuk, memutus satu-satunya jalur feri hingga fajar tiba."
+    "Sang pembunuh masih terkurung di dalam Silver Palace... bersama kita."
+
+    show_title_card "HOUSE OF SECRET"
+    jump investigation_intro

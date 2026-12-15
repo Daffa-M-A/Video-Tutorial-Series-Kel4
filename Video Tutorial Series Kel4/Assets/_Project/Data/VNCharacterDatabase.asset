@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0052b853b7abfd4f83633fad896b585, type: 3}
+  m_Name: VNCharacterDatabase
+  m_EditorClassIdentifier: HouseOfSecret.Runtime::HouseOfSecret.VNCharacterDatabaseSO
+  characters:
+  - characterID: johan
+    displayName: Johan Vale
+    nameColor: {r: 0.851, g: 0.608, b: 0.322, a: 1}
+    expressions:
+    - expressionKey: neutral
+      sprite: {fileID: -6945930655812782729, guid: e7c26f062d2b45746a3a404ba81da9a6, type: 3}
+    - expressionKey: dying
+      sprite: {fileID: -5536630240052923742, guid: 12b1253314720af479f129dc2555cbf0, type: 3}
+  - characterID: nora
+    displayName: Nora Vale
+    nameColor: {r: 0.918, g: 0.886, b: 0.827, a: 1}
+    expressions:
+    - expressionKey: neutral
+      sprite: {fileID: 5390648294803116872, guid: ec36b1f2cc9e7584283fde8496f25f70, type: 3}
+    - expressionKey: dying
+      sprite: {fileID: 3947632798561744228, guid: d6ef3bd8208c49048baf78a53d7b13e0, type: 3}
+  - characterID: voss
+    displayName: Madame Elise Voss
+    nameColor: {r: 0.89, g: 0.72, b: 0.75, a: 1}
+    expressions:
+    - expressionKey: neutral
+      sprite: {fileID: 2867361522515353354, guid: d9c33b1e27d8b254086ae8bb5b54ec82, type: 3}
+    - expressionKey: suspicious
+      sprite: {fileID: -8021918934835589401, guid: 41053db2a4e22ab46a57d09f2d80857f, type: 3}
+    - expressionKey: shocked
+      sprite: {fileID: -6105083573815881666, guid: 7d72ee06e2ce3034995803445910563f, type: 3}
+    - expressionKey: smirk
+      sprite: {fileID: -5751892700252572895, guid: 3f795697f0de0234baa22848c97fca88, type: 3}

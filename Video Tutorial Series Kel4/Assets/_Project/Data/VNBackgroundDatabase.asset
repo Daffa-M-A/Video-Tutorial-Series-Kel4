@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c641a8932e7c01d49b3fb067cc82856b, type: 3}
+  m_Name: VNBackgroundDatabase
+  m_EditorClassIdentifier: HouseOfSecret.Runtime::HouseOfSecret.VNBackgroundDatabaseSO
+  backgrounds:
+  - bgID: ballroom_real
+    sprite: {fileID: -607725022588025972, guid: 520f48469e89e0841b98c8bdc1c54791, type: 3}
+  - bgID: ballroom_mirror
+    sprite: {fileID: 1637875131132269609, guid: 8edfbd7f1258f124da7549a1ad37d084, type: 3}
+  - bgID: black
+    sprite: {fileID: -7765292280904593730, guid: 01b9144812df1004b846def9c5097af0, type: 3}

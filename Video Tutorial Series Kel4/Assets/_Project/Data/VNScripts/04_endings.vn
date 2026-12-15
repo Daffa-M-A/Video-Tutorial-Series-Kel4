@@ -1,0 +1,55 @@
+# ==============================================================================
+# BABAK 3: KONFRONTASI AKHIR & ENDING (04_endings.vn)
+# ==============================================================================
+
+label ending_true:
+    scene ballroom_mirror with fade
+    play bgm BGM_Prologue_PianoBox
+    show voss shocked at center with shake
+
+    "Kebenaran menghantam seperti pecahan kaca perak. Pertahanan mental Madame Elise Voss akhirnya runtuh sepenuhnya."
+    voss "Tidak... hentikan! Bagaimana kau bisa menyusun semuanya dalam satu malam?!"
+    voss "Ya! Aku yang berdiri di Balkon Timur! Aku membidik pantulan di cermin perak itu karena tidak sanggup menatap mata kalian secara langsung!"
+    voss "Jika buku besar utang keluarga Vale terbuka di hadapan para bangsawan, Silver Palace akan hancur pagi ini juga!"
+
+    if route == Johan:
+        voss "Tapi dengarlah kebenaran yang paling kejam, Johan... target asliku bukanlah Nora. Targetku adalah KAU!"
+        voss "Nora menyadari kilatan laras di dalam cermin tepat sedetik sebelum aku menarik pelatuk. Ia mendorongmu... dan menerima peluru itu untukmu."
+        johan "Nora... 'Jangan percaya bayanganmu'... jadi itu sebabnya kau mengorbankan dirimu."
+    else:
+        voss "Tapi dengarlah kebenaran yang paling kejam, Nora... target asliku bukanlah Johan. Targetku adalah KAU—pewaris yang akan membongkar seluruh pembukuan Palace!"
+        voss "Johan melihat bayanganku di cermin dan melompat ke depanmu tepat saat pelatuk ditarik."
+        nora "Johan... 'Bukan aku targetnya'... kau tahu sejak awal dan memilih menyelamatkanku."
+
+    hide voss with dissolve
+    scene ballroom_real with fade
+    "Cahaya fajar menembus kabut pulau. Sirine kapal feri berbunyi di dermaga."
+    "Madame Elise Voss diborgol dan digiring keluar dari Ballroom Cermin—meninggalkan bayangan retak dari satu abad rahasia Silver Palace."
+
+    show_title_card "TRUE ENDING — MIRROR TRUTH"
+    "Terima kasih telah memainkan Vertical Slice House Of Secret."
+    return_to_menu
+
+label ending_bad:
+    scene ballroom_real with fade
+    play bgm BGM_InterrogationLoop
+    show voss smirk at center with dissolve
+
+    "Madame Elise Voss menatap bukti yang kau ajukan, lalu tertawa dingin penuh kendali."
+    voss "Hanya itu? Dengan celah sebesar itu, pengacaraku akan menghancurkan tuduhanmu bahkan sebelum kita mencapai daratan."
+    voss "Dengar baik-baik. Jika kau menyeret nama Silver Palace ke lumpur tanpa bukti yang cukup, nama keluarga Vale akan ikut tenggelam bersama skandal ini."
+    voss "Mari kita buat kesepakatan diam. Anggap saja malam ini adalah kecelakaan tragis akibat penyusup yang kabur ke laut."
+
+    if route == Johan:
+        johan "Sial... aku tidak punya cukup bukti untuk meruntuhkannya. Maafkan aku, Nora..."
+    else:
+        nora "Perhitunganku meleset. Tanpa bukti yang mematikan, kebenaran ini tidak akan pernah sampai ke pengadilan..."
+
+    hide voss with fade
+    scene black with fade
+    "Fajar tiba, feri berlabuh di dermaga, dan para tamu pulang membawa versi cerita yang telah dibeli."
+    "Di dalam Ballroom Cermin yang sunyi, kebenaran terkubur selamanya di balik kaca yang pecah."
+
+    show_title_card "BAD ENDING — SILENCE IN THE GLASS"
+    "Coba lagi untuk meruntuhkan Composure Madame Voss (<= 30) dan ajukan bukti kunci."
+    return_to_menu

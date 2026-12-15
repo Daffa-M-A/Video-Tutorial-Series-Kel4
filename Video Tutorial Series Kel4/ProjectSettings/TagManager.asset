@@ -41,3 +41,18 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: ParallaxBG
+    uniqueID: 1001
+    locked: 0
+  - name: InteriorBG
+    uniqueID: 1002
+    locked: 0
+  - name: Character
+    uniqueID: 1003
+    locked: 0
+  - name: ForegroundVFX
+    uniqueID: 1004
+    locked: 0
+  - name: UI
+    uniqueID: 1005
+    locked: 0

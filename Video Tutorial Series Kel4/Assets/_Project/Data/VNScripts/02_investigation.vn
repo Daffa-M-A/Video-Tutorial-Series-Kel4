@@ -1,0 +1,47 @@
+# ==============================================================================
+# BABAK 2A: INVESTIGASI TKP — BALLROOM CERMIN (02_investigation.vn)
+# ==============================================================================
+
+label investigation_intro:
+    scene ballroom_real with fade
+    play bgm BGM_InterrogationLoop
+
+    "Beberapa menit setelah kekacauan mereda, para tamu telah dipindahkan ke ruang tunggu."
+    "Ballroom Cermin kini sunyi, menyisakan pecahan kaca perak dan sisa asap mesiu."
+
+    if route == Johan:
+        johan "Aku tidak akan membiarkan pembunuh Nora lolos sebelum feri fajar tiba."
+        johan "Periksa TKP ini. Tekan [M] atau klik Ikon Cermin untuk memeriksa pantulan—mungkin ada sesuatu yang hanya terlihat di cermin."
+    else:
+        nora "Emosi tidak akan menangkap pembunuh Johan. Hanya bukti yang bisa berbicara."
+        nora "Aku harus memeriksa sudut ruangan ini. Tekan [M] atau klik Ikon Cermin untuk membandingkan dunia nyata dengan pantulan cermin."
+
+    start_investigation
+
+label inspect_mirror_clue:
+    scene ballroom_mirror with dissolve
+    "Di dalam Mode Pantulan, arah retakan peluru pada cermin perak terlihat sangat jelas."
+    "Peluru itu menghantam pantulan terlebih dahulu—dan garis lintasannya berasal dari Balkon Timur di lantai atas, bukan dari kerumunan tamu!"
+
+    if route == Johan:
+        johan "Tembakan dari Balkon Timur... padahal balkon itu seharusnya terkunci rapat malam ini."
+    else:
+        nora "Trajektori yang mustahil dari lantai bawah. Penembaknya berada di Balkon Timur dan membidik lewat pantulan cermin."
+
+    unlock_clue Clue_MirrorAngle
+    "Bukti Baru Diperoleh: Sudut Retakan Cermin (Clue_MirrorAngle)."
+    start_investigation
+
+label inspect_ledger_clue:
+    scene ballroom_real with dissolve
+    "Di dalam saku jas saudara yang tewas, terselip selembar halaman buku besar yang robek tergesa-gesa."
+    "Di atasnya tertera angka utang keluarga Vale yang nilainya cukup untuk membuat Silver Palace bangkrut—ditandatangani langsung oleh Madame Elise Voss."
+
+    if route == Johan:
+        johan "Jadi ini yang ingin Nora katakan sebelum toast... Madame Voss berutang nyawa pada rahasia buku besar ini."
+    else:
+        nora "Tanda tangan Madame Elise Voss. Johan ternyata menemukan bukti kebangkrutan Silver Palace sebelum aku."
+
+    unlock_clue Clue_LedgerPage
+    "Bukti Baru Diperoleh: Halaman Buku Besar Robek (Clue_LedgerPage)."
+    start_investigation

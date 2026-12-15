@@ -1,0 +1,216 @@
+# ==============================================================================
+# BABAK 2B: INTEROGASI MADAME ELISE VOSS — 6 GILIRAN (03_interrogation_voss.vn)
+# ==============================================================================
+
+label interrogation_intro:
+    scene ballroom_real with fade
+    play bgm BGM_InterrogationLoop
+
+    "Pintu ganda Ballroom berderit pelan. Madame Elise Voss melangkah masuk dengan gaun beludru gelap dan tatapan setenang permukaan cermin."
+    show voss neutral at center with dissolve
+    voss "Sungguh tragedi yang mengerikan bagi keluarga Vale. Namun badai ini tidak akan berlangsung selamanya, dan aku hanya punya sedikit waktu sebelum fajar."
+    voss "Jika ada yang ingin kau tanyakan mengenai malam ini, bicaralah dengan bijak."
+
+    if route == Johan:
+        johan "Enam giliran sebelum dia mencari alasan untuk pergi... Aku harus meruntuhkan ketenangannya."
+    else:
+        nora "Ketenangannya seperti topeng porselen. Aku punya 6 giliran untuk mencari celah logika dan meretakkan alibinya."
+
+    jump turn1_start
+
+# ------------------------------------------------------------------------------
+# GILIRAN 1: ALIBI KEBERADAAN
+# ------------------------------------------------------------------------------
+label turn1_start:
+    show voss neutral at center
+    voss "Biar kuperjelas sejak awal: sepanjang malam, tepat saat toast dimulai hingga tembakan terdengar, aku berada di ruang kerjaku di lantai atas." # contradiction
+
+    menu:
+        "[Logika] Tanyakan bagaimana ia bisa langsung tiba di Ballroom jika berada di ruang kerja":
+            add_composure -25
+            show voss suspicious with shake
+            voss "Ruang kerjaku... terhubung dengan tangga layanan. Aku berlari turun begitu mendengar kaca pecah."
+            end_turn
+            jump turn2_start
+
+        "[Empati] Akui betapa beratnya menjaga reputasi Silver Palace di tengah tragedi ini" (empathy=true):
+            add_composure -10
+            show voss suspicious
+            voss "Hmph... setidaknya ada yang mengerti betapa rapuhnya nama baik tempat ini."
+            end_turn
+            jump turn2_start
+
+        "[Desak] Tuduh Voss berbohong karena semua pemilik istana pasti menyembunyikan sesuatu":
+            add_composure 10
+            show voss smirk
+            voss "Tuduhan emosional tanpa dasar? Kuharap keluarga Vale punya argumen yang lebih tajam dari itu."
+            end_turn
+            jump turn2_start
+
+# ------------------------------------------------------------------------------
+# GILIRAN 2: SUDUT TEMBAKAN & CERMIN
+# ------------------------------------------------------------------------------
+label turn2_start:
+    show voss neutral at center
+    voss "Para tamu bersaksi peluru datang dari tengah kerumunan saat lampu padam. Siapa pun di lantai Ballroom ini bisa menjadi pelakunya."
+
+    menu:
+        "[Logika] Tunjukkan bukti bahwa peluru ditembakkan dari Balkon Timur ke arah pantulan cermin" if has_clue("Clue_MirrorAngle"):
+            add_composure -25
+            show voss shocked with shake
+            voss "Apa?! Dari... Balkon Timur? Mustahil! Pintu balkon itu selalu terkunci sepanjang gala!"
+            end_turn
+            jump turn3_start
+
+        "[Empati] Tanyakan apakah Voss merasa ketakutan mendengar suara tembakan sedekat itu" (empathy=true):
+            add_composure -10
+            show voss suspicious
+            voss "Ketakutan adalah kemewahan yang tidak boleh dimiliki nyonya rumah... meski suara kaca pecah itu memang mengejutkanku."
+            end_turn
+            jump turn3_start
+
+        "[Desak] Katakan pasti salah satu pelayannya yang disuruh menembak dari kerumunan":
+            add_composure 10
+            show voss smirk
+            voss "Fitnah terhadap staf Silver Palace? Kau mulai kehilangan arah."
+            end_turn
+            jump turn3_start
+
+# ------------------------------------------------------------------------------
+# GILIRAN 3: UTANG & BUKU BESAR
+# ------------------------------------------------------------------------------
+label turn3_start:
+    show voss neutral at center
+    voss "Keluarga Vale selalu menjadi tamu kehormatan di sini. Tidak ada motif bagiku—atau bagi Palace—untuk mencelakai salah satu dari kalian."
+
+    menu:
+        "[Logika] Hadapkan halaman buku besar robek berisi utang keluarga Vale dan tanda tangan Voss" if has_clue("Clue_LedgerPage"):
+            add_composure -25
+            show voss shocked with shake
+            voss "Dari mana kau mendapatkan halaman itu?! Itu dokumen internal yang seharusnya tersimpan di brankasku!"
+            end_turn
+            jump turn4_start
+
+        "[Empati] Singgung betapa sulitnya mempertahankan istana tua ini seorang diri" (empathy=true):
+            add_composure -10
+            show voss suspicious
+            voss "Kau tidak tahu berapa banyak malam tanpa tidur yang kuhabiskan hanya agar lampu kristal ini tetap menyala."
+            end_turn
+            jump turn4_start
+
+        "[Desak] Ancam akan langsung melaporkan kebangkrutan Palace ke koran besok pagi":
+            add_composure 10
+            show voss smirk
+            voss "Silakan saja. Tanpa bukti kejahatan, itu hanya gosip dari ahli waris yang berduka."
+            end_turn
+            jump turn4_start
+
+# ------------------------------------------------------------------------------
+# GILIRAN 4: TEKANAN BALKON TIMUR (CHECKPOINT SLIP #1)
+# ------------------------------------------------------------------------------
+label turn4_start:
+    show voss suspicious at center
+    voss "Aku sudah cukup sabar menjawab spekulasimu. Tidak ada seorang pun yang bisa mengakses Balkon Timur malam ini." # contradiction
+
+    menu:
+        "[Logika] Tekan kontradiksi: hanya pemilik Palace yang memegang akses ruang kerja dan Balkon Timur" if has_clue("Clue_MirrorAngle"):
+            add_composure -25
+            show voss shocked with shake
+            voss "Tunggu—kau memutarbalikkan ucapanku! Aku tidak pernah menginjakkan kaki di sana!"
+            check_slip jump voss_balcony_slip
+            end_turn
+            jump turn5_start
+
+        "[Empati] Tanyakan siapa sebenarnya yang ingin dilindungi Voss malam ini" (empathy=true):
+            add_composure -10
+            show voss suspicious
+            voss "Melindungi? Aku hanya berusaha mencegah warisan satu abad ini runtuh menjadi debu!"
+            check_slip jump voss_balcony_slip
+            end_turn
+            jump turn5_start
+
+        "[Desak] Tuduh Voss menyembunyikan pistol di balik gaunnya sekarang juga":
+            add_composure 10
+            show voss smirk
+            voss "Sungguh menyedihkan. Kau bahkan tidak lagi memeriksa fakta di depan matamu."
+            end_turn
+            jump turn5_start
+
+# ------------------------------------------------------------------------------
+# GILIRAN 5: TARGET SEBENARNYA (CHECKPOINT SLIP #2)
+# ------------------------------------------------------------------------------
+label turn5_start:
+    show voss suspicious at center
+    voss "Fajar hampir tiba. Mengapa pula seseorang menembak ke arah cermin jika targetnya berdiri jelas di lantai Ballroom?"
+
+    menu:
+        "[Logika] Jelaskan bahwa penembak membidik pantulan karena sudut Balkon Timur terhalang pilar" if has_clue("Clue_MirrorAngle"):
+            add_composure -25
+            show voss shocked with shake
+            voss "Cukup! Berhenti berbicara seolah kau melihat segalanya dari atas sana!"
+            check_slip jump voss_balcony_slip
+            end_turn
+            jump turn6_start
+
+        "[Empati] Katakan bahwa saudaraku meninggal saat mencoba melindungiku dari sesuatu" (empathy=true):
+            add_composure -10
+            show voss shocked
+            voss "...Saudaramu seharusnya tidak ikut campur di detik terakhir."
+            check_slip jump voss_balcony_slip
+            end_turn
+            jump turn6_start
+
+        "[Desak] Paksa Voss mengakui bahwa saudaraku adalah target utama sejak awal":
+            add_composure 10
+            show voss smirk
+            voss "Jika itu yang ingin kau percaya, silakan saja. Tapi kau salah besar."
+            end_turn
+            jump turn6_start
+
+# ------------------------------------------------------------------------------
+# CHECKPOINT SLIP: PENGAKUAN TAK SENGAJA VOSS (UNLOCK Clue_BalconyKey)
+# ------------------------------------------------------------------------------
+label voss_balcony_slip:
+    show voss shocked at center with shake
+    voss "Dengar! Bahkan dari Balkon Timur aku tidak bisa melihat siapa pun dengan jelas karena lampu kristal yang menyilaukan—!"
+    "Seketika ruangan membeku. Madame Voss menutup mulutnya, sadar kalimat itu baru saja menghancurkan alibinya."
+
+    if route == Johan:
+        johan "Kena kau! Kau barusan mengaku berada di Balkon Timur—padahal kau bilang sepanjang malam ada di ruang kerjamu!"
+    else:
+        nora "Kontradiksi mutlak. Kau baru saja mendeskripsikan jarak pandang dari Balkon Timur yang hanya bisa dibuka dengan kunci pribadimu."
+
+    "Dari lipatan saku gaunnya yang bergetar, terdengar denting logam: Kunci Balkon Timur yang hanya dimiliki Madame Voss."
+    "Bukti Baru Diperoleh: Kunci Balkon Timur (Clue_BalconyKey)."
+    end_turn
+    jump turn6_start
+
+# ------------------------------------------------------------------------------
+# GILIRAN 6: GILIRAN TERAKHIR SEBELUM FAJAR
+# ------------------------------------------------------------------------------
+label turn6_start:
+    show voss suspicious at center
+    "Lonceng menara Silver Palace berdentang berat. Di kejauhan, kabut mulai menipis—feri fajar segera merapat."
+    voss "Waktumu habis. Sebelum pelabuhan dibuka dan polisi tiba, katakan: apa sebenarnya kesimpulanmu?"
+
+    menu:
+        "[Logika] Simpulkan bahwa Voss menembak dari Balkon Timur demi mengubur bukti kebangkrutan":
+            add_composure -25
+            show voss shocked with shake
+            voss "Tunjukkan buktinya jika kau memang berani menuduh pemilik Silver Palace!"
+            end_turn
+            open_deduction
+
+        "[Empati] Minta Voss mengakhiri kebohongan ini demi kehormatan terakhir Silver Palace" (empathy=true):
+            add_composure -10
+            show voss suspicious
+            voss "...Jika kau punya bukti yang tak terbantahkan, ajukan sekarang."
+            end_turn
+            open_deduction
+
+        "[Desak] Ancam Voss bahwa tidak ada yang akan meninggalkan ruangan ini hidup-hidup":
+            add_composure 10
+            show voss smirk
+            voss "Ancaman kosong di detik terakhir. Tunjukkan bukti terbaikmu, kalau memang ada."
+            end_turn
+            open_deduction

@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acc43e3466785f04ba6791151d887a48, type: 3}
+  m_Name: Clue_MirrorAngle
+  m_EditorClassIdentifier: HouseOfSecret.Runtime::HouseOfSecret.ClueDataSO
+  clueID: Clue_MirrorAngle
+  clueTitle: Sudut Retakan Cermin
+  description: Retakan peluru tertancap di pantulan cermin; arah tembakan berasal
+    dari Balkon Timur, bukan dari lantai Ballroom.
+  icon: {fileID: -764079931697484518, guid: e79a9d8c96ea09a488a769eec9fc032d, type: 3}

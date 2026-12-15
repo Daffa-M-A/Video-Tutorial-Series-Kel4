@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acc43e3466785f04ba6791151d887a48, type: 3}
+  m_Name: Clue_LedgerPage
+  m_EditorClassIdentifier: HouseOfSecret.Runtime::HouseOfSecret.ClueDataSO
+  clueID: Clue_LedgerPage
+  clueTitle: Halaman Buku Besar Robek
+  description: Memuat angka utang keluarga Vale yang dapat membuat Silver Palace
+    bangkrut, ditandatangani Madame Elise Voss.
+  icon: {fileID: -7455331069591993883, guid: 183cdbcc3aa091f4f89727b98411d7e0, type: 3}
