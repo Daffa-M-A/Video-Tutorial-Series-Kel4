@@ -23,7 +23,7 @@ namespace HouseOfSecret
         [SerializeField] private Image mirrorToggleButtonImage;
 
         [Header("Palette")]
-        [SerializeField] private Color inactiveIconColor = new Color(0.361f, 0.435f, 0.494f, 0.85f); // #5C6F7E
+        [SerializeField] private Color inactiveIconColor = Color.white;
         [SerializeField] private Color activeIconColor = new Color(0.851f, 0.608f, 0.322f, 1f);      // #D99B52
 
         private bool _canToggle;

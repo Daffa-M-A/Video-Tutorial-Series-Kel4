@@ -25,6 +25,12 @@ namespace HouseOfSecret
         [SerializeField] private List<AudioClipEntry> bgmClips = new List<AudioClipEntry>();
         [SerializeField] private List<AudioClipEntry> sfxClips = new List<AudioClipEntry>();
 
+        public void ConfigureClips(List<AudioClipEntry> bgms, List<AudioClipEntry> sfxs)
+        {
+            bgmClips = bgms ?? new List<AudioClipEntry>();
+            sfxClips = sfxs ?? new List<AudioClipEntry>();
+        }
+
         private void Awake()
         {
             if (bgmSource == null)

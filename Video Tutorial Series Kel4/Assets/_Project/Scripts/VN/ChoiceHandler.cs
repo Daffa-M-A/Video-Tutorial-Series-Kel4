@@ -16,22 +16,25 @@ namespace HouseOfSecret
         [SerializeField] private GameObject choiceContainerRoot;
         [SerializeField] private Transform buttonParent;
         [SerializeField] private Button choiceButtonPrefab;
+        [SerializeField] private Sprite choiceButtonSprite;
 
         [Header("Palette")]
         [SerializeField] private Color normalBgColor = new Color(0.353f, 0.078f, 0.125f, 0.92f); // #5A1420 Crimson Velvet
         [SerializeField] private Color lockedBgColor = new Color(0.15f, 0.16f, 0.18f, 0.7f);
         [SerializeField] private Color textColor = new Color(0.918f, 0.886f, 0.827f, 1f); // #EAE2D3 Gilded Ivory
+        [SerializeField] private Color spriteTextColor = new Color(0.071f, 0.078f, 0.094f, 1f); // #121418 Abyssal Black
 
         private readonly List<(VNMenuOption option, bool unlocked)> _currentOptions =
             new List<(VNMenuOption, bool)>();
         private Action<VNMenuOption> _onChoiceSelected;
         private bool _isWaitingForChoice;
 
-        public void ConfigureReferences(GameObject containerRoot, Transform parent, Button buttonPrefab = null)
+        public void ConfigureReferences(GameObject containerRoot, Transform parent, Button buttonPrefab = null, Sprite bgSprite = null)
         {
             choiceContainerRoot = containerRoot;
             buttonParent = parent;
             choiceButtonPrefab = buttonPrefab;
+            choiceButtonSprite = bgSprite;
             if (choiceContainerRoot != null)
                 choiceContainerRoot.SetActive(false);
         }
@@ -119,7 +122,15 @@ namespace HouseOfSecret
                 le.preferredHeight = 74f;
 
                 var img = go.GetComponent<Image>();
-                img.color = unlocked ? normalBgColor : lockedBgColor;
+                if (choiceButtonSprite != null)
+                {
+                    img.sprite = choiceButtonSprite;
+                    img.color = unlocked ? Color.white : new Color(0.55f, 0.55f, 0.55f, 0.8f);
+                }
+                else
+                {
+                    img.color = unlocked ? normalBgColor : lockedBgColor;
+                }
 
                 btn = go.GetComponent<Button>();
 
@@ -128,13 +139,15 @@ namespace HouseOfSecret
                 var tr = textGo.GetComponent<RectTransform>();
                 tr.anchorMin = Vector2.zero;
                 tr.anchorMax = Vector2.one;
-                tr.offsetMin = new Vector2(24f, 8f);
-                tr.offsetMax = new Vector2(-24f, -8f);
+                tr.offsetMin = new Vector2(44f, 10f);
+                tr.offsetMax = new Vector2(-44f, -10f);
 
                 labelTmp = textGo.GetComponent<TextMeshProUGUI>();
-                labelTmp.fontSize = 26;
+                labelTmp.fontSize = 25;
+                labelTmp.fontStyle = FontStyles.Bold;
                 labelTmp.alignment = TextAlignmentOptions.MidlineLeft;
-                labelTmp.color = unlocked ? textColor : new Color(0.6f, 0.6f, 0.6f, 0.8f);
+                Color activeTxt = choiceButtonSprite != null ? spriteTextColor : textColor;
+                labelTmp.color = unlocked ? activeTxt : new Color(0.35f, 0.35f, 0.35f, 0.85f);
             }
 
             if (labelTmp != null)

@@ -15,29 +15,29 @@ MonoBehaviour:
   characters:
   - characterID: johan
     displayName: Johan Vale
-    nameColor: {r: 0.851, g: 0.608, b: 0.322, a: 1}
+    nameColor: {r: 0.32, g: 0.18, b: 0.05, a: 1}
     expressions:
     - expressionKey: neutral
-      sprite: {fileID: -6945930655812782729, guid: e7c26f062d2b45746a3a404ba81da9a6, type: 3}
+      sprite: {fileID: 21300000, guid: e7c26f062d2b45746a3a404ba81da9a6, type: 3}
     - expressionKey: dying
-      sprite: {fileID: -5536630240052923742, guid: 12b1253314720af479f129dc2555cbf0, type: 3}
+      sprite: {fileID: 21300000, guid: 12b1253314720af479f129dc2555cbf0, type: 3}
   - characterID: nora
     displayName: Nora Vale
-    nameColor: {r: 0.918, g: 0.886, b: 0.827, a: 1}
+    nameColor: {r: 0.071, g: 0.078, b: 0.094, a: 1}
     expressions:
     - expressionKey: neutral
-      sprite: {fileID: 5390648294803116872, guid: ec36b1f2cc9e7584283fde8496f25f70, type: 3}
+      sprite: {fileID: 21300000, guid: ec36b1f2cc9e7584283fde8496f25f70, type: 3}
     - expressionKey: dying
-      sprite: {fileID: 3947632798561744228, guid: d6ef3bd8208c49048baf78a53d7b13e0, type: 3}
+      sprite: {fileID: 21300000, guid: d6ef3bd8208c49048baf78a53d7b13e0, type: 3}
   - characterID: voss
     displayName: Madame Elise Voss
-    nameColor: {r: 0.89, g: 0.72, b: 0.75, a: 1}
+    nameColor: {r: 0.353, g: 0.078, b: 0.125, a: 1}
     expressions:
     - expressionKey: neutral
-      sprite: {fileID: 2867361522515353354, guid: d9c33b1e27d8b254086ae8bb5b54ec82, type: 3}
+      sprite: {fileID: 21300000, guid: d9c33b1e27d8b254086ae8bb5b54ec82, type: 3}
     - expressionKey: suspicious
-      sprite: {fileID: -8021918934835589401, guid: 41053db2a4e22ab46a57d09f2d80857f, type: 3}
+      sprite: {fileID: 21300000, guid: 41053db2a4e22ab46a57d09f2d80857f, type: 3}
     - expressionKey: shocked
-      sprite: {fileID: -6105083573815881666, guid: 7d72ee06e2ce3034995803445910563f, type: 3}
+      sprite: {fileID: 21300000, guid: 7d72ee06e2ce3034995803445910563f, type: 3}
     - expressionKey: smirk
-      sprite: {fileID: -5751892700252572895, guid: 3f795697f0de0234baa22848c97fca88, type: 3}
+      sprite: {fileID: 21300000, guid: 3f795697f0de0234baa22848c97fca88, type: 3}

@@ -132,7 +132,7 @@ namespace HouseOfSecret.Editor
                 {
                     characterID = "johan",
                     displayName = "Johan Vale",
-                    nameColor = CandleAmber,
+                    nameColor = new Color(0.32f, 0.18f, 0.05f, 1f), // Deep Bronze (readable on light silver plaque)
                     expressions = new List<CharacterExpressionEntry>
                     {
                         new CharacterExpressionEntry { expressionKey = "neutral", sprite = LoadSprite($"{Root}/Art/Characters/Johan_Neutral.png") },
@@ -143,7 +143,7 @@ namespace HouseOfSecret.Editor
                 {
                     characterID = "nora",
                     displayName = "Nora Vale",
-                    nameColor = GildedIvory,
+                    nameColor = new Color(0.071f, 0.078f, 0.094f, 1f), // Abyssal Black
                     expressions = new List<CharacterExpressionEntry>
                     {
                         new CharacterExpressionEntry { expressionKey = "neutral", sprite = LoadSprite($"{Root}/Art/Characters/Nora_Neutral.png") },
@@ -154,7 +154,7 @@ namespace HouseOfSecret.Editor
                 {
                     characterID = "voss",
                     displayName = "Madame Elise Voss",
-                    nameColor = new Color(0.89f, 0.72f, 0.75f, 1f),
+                    nameColor = CrimsonVelvet, // #5A1420 Crimson Velvet
                     expressions = new List<CharacterExpressionEntry>
                     {
                         new CharacterExpressionEntry { expressionKey = "neutral", sprite = LoadSprite($"{Root}/Art/Characters/Voss_Neutral.png") },
@@ -243,6 +243,17 @@ namespace HouseOfSecret.Editor
             var managersGo = new GameObject("Managers");
             managersGo.AddComponent<GameInputHandler>();
             var audioMgr = managersGo.AddComponent<AudioManager>();
+            audioMgr.ConfigureClips(
+                new List<AudioClipEntry>
+                {
+                    new AudioClipEntry { clipID = "BGM_Prologue_PianoBox", clip = AssetDatabase.LoadAssetAtPath<AudioClip>($"{Root}/Audio/BGM/Measured Delicacy.mp3") },
+                    new AudioClipEntry { clipID = "BGM_InterrogationLoop", clip = AssetDatabase.LoadAssetAtPath<AudioClip>($"{Root}/Audio/BGM/The Interrogation Chair.mp3") }
+                },
+                new List<AudioClipEntry>
+                {
+                    new AudioClipEntry { clipID = "SFX_Gunshot", clip = AssetDatabase.LoadAssetAtPath<AudioClip>($"{Root}/Audio/SFX/Tembakan Tunggal dengan Yelp Singkat.mp3") },
+                    new AudioClipEntry { clipID = "SFX_GlassShatter", clip = AssetDatabase.LoadAssetAtPath<AudioClip>($"{Root}/Audio/SFX/Pecahan Cermin Berderai.mp3") }
+                });
             var stageCtrl = managersGo.AddComponent<VNStageController>();
             var dialogueMgr = managersGo.AddComponent<DialogueManager>();
             var choiceHandler = managersGo.AddComponent<ChoiceHandler>();
@@ -304,31 +315,42 @@ namespace HouseOfSecret.Editor
             var turnTxt = CreateText("TurnCounterText", hudBar, "Sisa Waktu: 6 Giliran", 26, CandleAmber, TextAlignmentOptions.MidlineRight);
             SetAnchors(turnTxt.rectTransform, 0.65f, 0.1f, 0.98f, 0.9f);
 
-            // Utility Buttons (Mirror Toggle, Case Board, Backlog)
-            var mirrorBtn = CreateSimpleButton(canvas.transform, "MirrorToggleBtn", new Vector2(0.83f, 0.32f), new Vector2(0.97f, 0.38f), "Cermin [M]", SilverMirror);
+            // Utility Buttons (Mirror Toggle, Case Board, Backlog) using new cropped UI icons
+            var mirrorIconSprite = LoadSprite($"{Root}/Art/UI/UI_Icon_Mirror.png");
+            var caseIconSprite = LoadSprite($"{Root}/Art/UI/UI_Icon_CaseBoard.png");
+            var backlogIconSprite = LoadSprite($"{Root}/Art/UI/UI_Icon_Backlog.png");
+            var dialogueBoxSprite = LoadSprite($"{Root}/Art/UI/UI_DialogueBox.png");
+            var choiceBtnSprite = LoadSprite($"{Root}/Art/UI/UI_ChoiceButton.png");
+
+            var mirrorBtn = CreateIconButton(canvas.transform, "MirrorToggleBtn", new Vector2(0.88f, 0.31f), new Vector2(0.96f, 0.44f), mirrorIconSprite, "Cermin [M]");
             mirrorBtn.onClick.AddListener(mirrorCtrl.ToggleMirrorMode);
             mirrorCtrl.ConfigureReferences(bgPrimary, bgOverlay, bgDb.GetBackground("ballroom_real"), bgDb.GetBackground("ballroom_mirror"), realGroup, mirrorGroup, mirrorBtn.GetComponent<Image>());
 
-            var caseBtn = CreateSimpleButton(canvas.transform, "CaseBoardBtn", new Vector2(0.68f, 0.32f), new Vector2(0.82f, 0.38f), "Bukti [Tab]", AbyssalBlack);
+            var caseBtn = CreateIconButton(canvas.transform, "CaseBoardBtn", new Vector2(0.79f, 0.31f), new Vector2(0.87f, 0.44f), caseIconSprite, "Bukti [Tab]");
             caseBtn.onClick.AddListener(caseBoard.TogglePanel);
 
-            var backlogBtn = CreateSimpleButton(canvas.transform, "BacklogBtn", new Vector2(0.53f, 0.32f), new Vector2(0.67f, 0.38f), "Backlog [H]", AbyssalBlack);
+            var backlogBtn = CreateIconButton(canvas.transform, "BacklogBtn", new Vector2(0.70f, 0.31f), new Vector2(0.78f, 0.44f), backlogIconSprite, "Backlog [H]");
             backlogBtn.onClick.AddListener(backlogMgr.TogglePanel);
 
-            // 5. Dialogue Box (Bottom 30%)
-            var dialogueRoot = CreatePanel("DialogueBox", canvas.transform, AbyssalBlack);
-            SetAnchors(dialogueRoot, 0.04f, 0.03f, 0.96f, 0.30f);
+            // 5. Dialogue Box (Bottom 30%) using UI_DialogueBox.png
+            var dialogueRoot = CreatePanel("DialogueBox", canvas.transform, dialogueBoxSprite != null ? Color.white : AbyssalBlack);
+            if (dialogueBoxSprite != null) dialogueRoot.GetComponent<Image>().sprite = dialogueBoxSprite;
+            SetAnchors(dialogueRoot, 0.04f, 0.02f, 0.96f, 0.31f);
             var advanceBtn = dialogueRoot.gameObject.AddComponent<Button>();
             advanceBtn.transition = Selectable.Transition.None;
 
-            var speakerTmp = CreateText("SpeakerName", dialogueRoot, "", 30, CandleAmber, TextAlignmentOptions.MidlineLeft);
-            SetAnchors(speakerTmp.rectTransform, 0.03f, 0.72f, 0.60f, 0.94f);
+            Color dlgBodyColor = dialogueBoxSprite != null ? new Color(0.071f, 0.078f, 0.094f, 1f) : GildedIvory;
+            Color dlgSpeakerColor = dialogueBoxSprite != null ? CrimsonVelvet : CandleAmber;
 
-            var bodyTmp = CreateText("DialogueBody", dialogueRoot, "", 28, GildedIvory, TextAlignmentOptions.TopLeft);
-            SetAnchors(bodyTmp.rectTransform, 0.03f, 0.14f, 0.95f, 0.70f);
+            var speakerTmp = CreateText("SpeakerName", dialogueRoot, "", 28, dlgSpeakerColor, TextAlignmentOptions.Center);
+            speakerTmp.fontStyle = FontStyles.Bold;
+            SetAnchors(speakerTmp.rectTransform, 0.06f, 0.79f, 0.35f, 0.96f);
 
-            var indicatorTmp = CreateText("ContinueIndicator", dialogueRoot, "▼ Klik / Space", 20, CandleAmber, TextAlignmentOptions.BottomRight);
-            SetAnchors(indicatorTmp.rectTransform, 0.75f, 0.04f, 0.97f, 0.20f);
+            var bodyTmp = CreateText("DialogueBody", dialogueRoot, "", 28, dlgBodyColor, TextAlignmentOptions.TopLeft);
+            SetAnchors(bodyTmp.rectTransform, 0.04f, 0.14f, 0.95f, 0.72f);
+
+            var indicatorTmp = CreateText("ContinueIndicator", dialogueRoot, "▼ Klik / Space", 20, CrimsonVelvet, TextAlignmentOptions.BottomRight);
+            SetAnchors(indicatorTmp.rectTransform, 0.75f, 0.06f, 0.95f, 0.20f);
 
             dialogueMgr.ConfigureReferences(dialogueRoot.gameObject, speakerTmp, bodyTmp, indicatorTmp.gameObject, advanceBtn, backlogMgr);
 
@@ -336,13 +358,13 @@ namespace HouseOfSecret.Editor
             var choiceRoot = new GameObject("ChoiceContainer", typeof(RectTransform), typeof(VerticalLayoutGroup));
             choiceRoot.transform.SetParent(canvas.transform, false);
             var cr = choiceRoot.GetComponent<RectTransform>();
-            SetAnchors(cr, 0.18f, 0.38f, 0.82f, 0.78f);
+            SetAnchors(cr, 0.16f, 0.38f, 0.84f, 0.78f);
             var vlg = choiceRoot.GetComponent<VerticalLayoutGroup>();
             vlg.spacing = 16f;
             vlg.childAlignment = TextAnchor.MiddleCenter;
             vlg.childControlWidth = true;
             vlg.childControlHeight = false;
-            choiceHandler.ConfigureReferences(choiceRoot, choiceRoot.transform);
+            choiceHandler.ConfigureReferences(choiceRoot, choiceRoot.transform, null, choiceBtnSprite);
 
             // 7. Backlog Overlay
             var (backlogRoot, backlogContent, backlogScroll) = CreateBacklogOverlay(canvas.transform);
@@ -506,6 +528,31 @@ namespace HouseOfSecret.Editor
             tmp.alignment = align;
             tmp.raycastTarget = false;
             return tmp;
+        }
+
+        private static Button CreateIconButton(Transform parent, string name, Vector2 min, Vector2 max, Sprite iconSprite, string caption)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
+            go.transform.SetParent(parent, false);
+            var rect = go.GetComponent<RectTransform>();
+            SetAnchors(rect, min.x, min.y, max.x, max.y);
+
+            var img = go.GetComponent<Image>();
+            if (iconSprite != null)
+            {
+                img.sprite = iconSprite;
+                img.preserveAspect = true;
+                img.color = Color.white;
+            }
+            else
+            {
+                img.color = AbyssalBlack;
+            }
+
+            var txt = CreateText("Caption", go.transform, caption, 18, GildedIvory, TextAlignmentOptions.Bottom);
+            txt.fontStyle = FontStyles.Bold;
+            SetAnchors(txt.rectTransform, -0.15f, -0.22f, 1.15f, 0.10f);
+            return go.GetComponent<Button>();
         }
 
         private static Button CreateSimpleButton(Transform parent, string name, Vector2 min, Vector2 max, string label, Color bgColor)
